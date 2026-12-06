@@ -1,0 +1,37 @@
+{
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "cargo": {
+          "allTargets": false,
+        },
+        "checkOnSave": true,
+        "check": {
+          "command": "clippy",
+          "extraArgs": ["--", "-W", "clippy::all"]
+        },
+        "inlayHints": {
+          "maxLength": null,
+          "typeHints": {
+            "enable": true
+          },
+          "parameterHints": {
+            "enable": true
+          },
+          "chainingHints": {
+            "enable": true
+          }
+        }
+      }
+    }
+  },
+  "languages": {
+    "Rust": {
+      "inlay_hints": {
+        "enabled": true,
+        "show_type_hints": true,
+        "show_parameter_hints": true,
+      }
+    }
+  }
+}

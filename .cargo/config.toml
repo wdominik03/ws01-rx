@@ -1,0 +1,14 @@
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.thumbv6m-none-eabi]
+runner = "probe-rs run --no-location --chip STM32L053R8"
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+debug = 2
+
+[env]
+DEFMT_LOG = "trace"
