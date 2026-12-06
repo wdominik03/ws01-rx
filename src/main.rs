@@ -19,7 +19,7 @@ use embassy_stm32::{
 use embassy_sync::blocking_mutex::{self, raw::CriticalSectionRawMutex};
 use embassy_time::{Delay, Timer};
 use panic_probe as _;
-use s2lp::S2lp;
+use s2lp::{S2lp, packet_format::Basic};
 
 bind_interrupts!(struct Irqs {
     EXTI4_15 => InterruptHandler<EXTI4_15>;
@@ -58,7 +58,8 @@ async fn main(spawner: Spawner) -> ! {
         bandwidth: 700_000,
     };
 
-    s2.init(s2_config).await.unwrap();
+    let s2 = s2.init(s2_config).await.unwrap();
+    let s2 = s2.set_format(&Basic).unwrap();
 
     loop {
         info!("Hey");
